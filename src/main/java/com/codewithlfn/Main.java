@@ -2,22 +2,21 @@ package com.codewithlfn;
 
 public class Main {
     public static void main(String[] args) {
-        Graph graph = new Graph();
+        Graph routeMap = new Graph();
 
-        // Add vertices
-        graph.addVertex("A");
-        graph.addVertex("B");
-        graph.addVertex("C");
-        graph.addVertex("D");
+        // 1. Add our vertices (Cities in Gauteng)
+        routeMap.addVertex("Soshanguve");
+        routeMap.addVertex("Pretoria CBD");
+        routeMap.addVertex("Centurion");
+        routeMap.addVertex("Mamelodi");
 
-        // Add edges
-        graph.addEdge("A", "B");
-        graph.addEdge("A", "C");
-        graph.addEdge("B", "D");
-        graph.addEdge("C", "D");
+        // 2. Add our edges (Routes between the cities)
+        routeMap.addEdge("Soshanguve", "Pretoria CBD");
+        routeMap.addEdge("Mamelodi", "Pretoria CBD");
+        routeMap.addEdge("Pretoria CBD", "Centurion");
 
-        // Print graph
-        System.out.println("Graph:");
-        graph.printGraph();
+        // 3. Demonstrate the usage by printing the graph
+        System.out.println("--- Gauteng City Route Map ---");
+        routeMap.printGraph();
     }
 }

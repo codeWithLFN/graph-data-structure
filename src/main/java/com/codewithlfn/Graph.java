@@ -7,30 +7,33 @@ import java.util.Map;
 
 
 public class Graph {
-    private Map<String, List<String>> adjList;
+    // We use a map to store the adjacency list for our graph
+    private Map<String, List<String>> cityConnections;
 
     public Graph() {
-        adjList = new HashMap<>();
+        cityConnections = new HashMap<>();
     }
 
-    // Add a vertex
-    public void addVertex(String vertex) {
-        adjList.putIfAbsent(vertex, new ArrayList<>());
+    // This method adds a new city (vertex) to the graph
+    public void addVertex(String cityName) {
+        cityConnections.putIfAbsent(cityName, new ArrayList<>());
     }
 
-    // Add an edge
-    public void addEdge(String source, String destination) {
-        adjList.putIfAbsent(source, new ArrayList<>());
-        adjList.putIfAbsent(destination, new ArrayList<>());
+    // This method creates a two-way route (edge) between two cities
+    public void addEdge(String cityOne, String cityTwo) {
+        // First we make sure both cities exist in our map
+        cityConnections.putIfAbsent(cityOne, new ArrayList<>());
+        cityConnections.putIfAbsent(cityTwo, new ArrayList<>());
 
-        adjList.get(source).add(destination);
-        adjList.get(destination).add(source); // Undirected graph
+        // Add the connection in both directions for an undirected graph
+        cityConnections.get(cityOne).add(cityTwo);
+        cityConnections.get(cityTwo).add(cityOne);
     }
 
-    // Display graph
+    // Prints out the graph so we can see all the connections
     public void printGraph() {
-        for (String vertex : adjList.keySet()) {
-            System.out.println(vertex + " -> " + adjList.get(vertex));
+        for (String city : cityConnections.keySet()) {
+            System.out.println("City: " + city + " is connected to -> " + cityConnections.get(city));
         }
     }
 }
