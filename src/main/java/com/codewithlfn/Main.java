@@ -4,18 +4,18 @@ public class Main {
     public static void main(String[] args) {
         Graph routeMap = new Graph();
 
-        // 1. Add our vertices (Cities in Gauteng)
+        // add the cities as vertices
         routeMap.addVertex("Soshanguve");
         routeMap.addVertex("Pretoria CBD");
         routeMap.addVertex("Centurion");
         routeMap.addVertex("Mamelodi");
 
-        // 2. Add our edges (Routes between the cities)
+        // connect the cities with routes
         routeMap.addEdge("Soshanguve", "Pretoria CBD");
         routeMap.addEdge("Mamelodi", "Pretoria CBD");
         routeMap.addEdge("Pretoria CBD", "Centurion");
 
-        // 3. Demonstrate the usage by printing the graph
+        // print the full map to show all connections
         System.out.println("--- Gauteng City Route Map ---");
         routeMap.printGraph();
     }

@@ -5,35 +5,34 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
 public class Graph {
-    // We use a map to store the adjacency list for our graph
+    // we store each city and its list of connected cities here
     private Map<String, List<String>> cityConnections;
 
     public Graph() {
         cityConnections = new HashMap<>();
     }
 
-    // This method adds a new city (vertex) to the graph
+    // adds a new city to our map if it is not already there
     public void addVertex(String cityName) {
         cityConnections.putIfAbsent(cityName, new ArrayList<>());
     }
 
-    // This method creates a two-way route (edge) between two cities
+    // links two cities together, works both ways since roads go both directions
     public void addEdge(String cityOne, String cityTwo) {
-        // First we make sure both cities exist in our map
+        // make sure both cities are in the map before linking them
         cityConnections.putIfAbsent(cityOne, new ArrayList<>());
         cityConnections.putIfAbsent(cityTwo, new ArrayList<>());
 
-        // Add the connection in both directions for an undirected graph
+        // add each city to the other ones list
         cityConnections.get(cityOne).add(cityTwo);
         cityConnections.get(cityTwo).add(cityOne);
     }
 
-    // Prints out the graph so we can see all the connections
+    // shows every city and which other cities it connects to
     public void printGraph() {
         for (String city : cityConnections.keySet()) {
-            System.out.println("City: " + city + " is connected to -> " + cityConnections.get(city));
+            System.out.println(city + " --> " + cityConnections.get(city));
         }
     }
 }
